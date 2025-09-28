@@ -1,0 +1,141 @@
+{
+  "app": {
+    "name": "QuickUploader",
+    "version": "1.0.0",
+    "environment": "development"
+  },
+  "api": {
+    "baseUrl": "http://localhost:3001/api",
+    "timeout": {
+      "connect": 30000,
+      "receive": 30000,
+      "send": 600000
+    },
+    "retries": {
+      "maxAttempts": 3,
+      "backoffDelay": 1000
+    }
+  },
+  "development": {
+    "webServerPort": 3000,
+    "mobileAppPort": 8081,
+    "debugMode": true,
+    "hotReload": true
+  },
+  "upload": {
+    "maxFileSize": 52428800,
+    "maxFileSizeMB": 50,
+    "allowedFileTypes": [
+      "image/jpeg",
+      "image/jpg", 
+      "image/png",
+      "image/gif",
+      "image/webp",
+      "application/pdf",
+      "text/plain",
+      "text/csv",
+      "video/mp4",
+      "video/webm",
+      "audio/mp3",
+      "audio/wav",
+      "application/zip",
+      "application/x-zip-compressed"
+    ],
+    "typeLimits": {
+      "image": {
+        "maxFileSize": 104857600,
+        "maxFileSizeMB": 100
+      },
+      "document": {
+        "maxFileSize": 524288000,
+        "maxFileSizeMB": 500
+      },
+      "video": {
+        "maxFileSize": 10737418240,
+        "maxFileSizeMB": 10240
+      },
+      "default": {
+        "maxFileSize": 52428800,
+        "maxFileSizeMB": 50
+      }
+    },
+    "allowedExtensions": [
+      "jpg",
+      "jpeg",
+      "png",
+      "gif",
+      "webp",
+      "pdf",
+      "txt",
+      "csv",
+      "mp4",
+      "webm",
+      "mp3",
+      "wav",
+      "zip"
+    ],
+    "chunkSize": 5242880,
+    "chunkSizeMB": 5,
+    "enableChunkedUpload": true,
+    "enableProgressTracking": true,
+    "enableRetry": true,
+    "maxRetryAttempts": 3
+  },
+  "download": {
+    "enableStreaming": true,
+    "enableRangeRequests": true,
+    "downloadTimeout": 300000
+  },
+  "ui": {
+    "theme": {
+      "primaryColor": "#2563EB",
+      "enableDarkMode": true,
+      "defaultTheme": "system"
+    },
+    "responsive": {
+      "mobileBreakpoint": 768,
+      "tabletBreakpoint": 1024,
+      "desktopBreakpoint": 1920
+    },
+    "upload": {
+      "showProgressPercentage": true,
+      "showUploadSpeed": true,
+      "showFilePreview": true,
+      "enableDragAndDrop": true,
+      "uploadZoneHeight": 200
+    },
+    "fileList": {
+      "itemsPerPage": 20,
+      "enableSearch": true,
+      "enableSorting": true,
+      "enableFiltering": true,
+      "showFileIcons": true,
+      "showFileSize": true,
+      "showUploadDate": true
+    }
+  },
+  "security": {
+    "enableCSRFProtection": true,
+    "tokenRefreshThreshold": 300000,
+    "sessionTimeout": 86400000,
+    "enableSecureStorage": true
+  },
+  "features": {
+    "enableFileSharing": true,
+    "enableFileVersioning": false,
+    "enableFileComments": false,
+    "enableBulkOperations": true,
+    "enableFilePreview": true,
+    "enableMetadataEditing": true
+  },
+  "analytics": {
+    "enableUsageTracking": false,
+    "enablePerformanceMonitoring": false,
+    "enableErrorReporting": true
+  },
+  "cache": {
+    "enableFileListCache": true,
+    "cacheExpiration": 300000,
+    "maxCacheSize": 50
+  }
+}

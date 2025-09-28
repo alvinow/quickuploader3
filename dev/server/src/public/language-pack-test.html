@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QuickUploader Frontend Test</title>
+    <script>
+        async function testLanguagePack() {
+            try {
+                console.log("Testing backend connection...");
+                const response = await fetch("http://localhost:3001/api/language-pack/available");
+                const data = await response.json();
+                document.getElementById("result").innerHTML = JSON.stringify(data, null, 2);
+
+                // Test Indonesian language pack
+                const idResponse = await fetch("http://localhost:3001/api/language-pack/pack/id");
+                const idData = await idResponse.json();
+                document.getElementById("indonesia-result").innerHTML = JSON.stringify(idData, null, 2);
+            } catch (error) {
+                document.getElementById("result").innerHTML = "Error: " + error.message;
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>🇮🇩 QuickUploader Language Pack Test</h1>
+    <button onclick="testLanguagePack()">Test Backend Language Pack API</button>
+    
+    <h2>Available Languages:</h2>
+    <pre id="result">Click the button to test...</pre>
+    
+    <h2>Indonesian Language Pack:</h2>
+    <pre id="indonesia-result">Click the button to test...</pre>
+</body>
+</html>
